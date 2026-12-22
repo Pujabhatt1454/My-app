@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6e9f2"><meta name="description" content="A gentle, editable student life planner">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css"><title>My Daily Journey</title>
+</head>
+<body>
+<header class="top">
+ <div><p class="eyebrow">A LITTLE PROGRESS EVERY DAY</p><h1>My Daily Journey <span>✿</span></h1><p class="sub">Plan gently. Learn steadily. Grow daily.</p></div>
+ <button id="themeBtn" class="iconbtn" aria-label="Change theme">☼</button>
+</header>
+<nav class="tabs" aria-label="Planner sections">
+ <button class="tab active" data-view="today">Today</button><button class="tab" data-view="timetable">Timetable</button><button class="tab" data-view="habits">Habits</button><button class="tab" data-view="exams">Exams</button><button class="tab" data-view="progress">Progress</button><button class="tab" data-view="journal">Journal</button><button class="tab" data-view="settings">Settings</button>
+</nav>
+<main>
+<section id="today" class="view active">
+ <div class="welcome card"><div><p class="eyebrow" id="todayDate"></p><h2>Make today count ✨</h2><p class="muted">Small steps are still steps forward.</p></div><div class="ring" id="ring"><strong id="percent">0%</strong><small>done</small></div></div>
+ <div class="stats"><div class="stat"><b id="taskCount">0/0</b><small>Tasks done</small></div><div class="stat"><b id="streak">0</b><small>Day streak</small></div><div class="stat"><b id="focusTotal">0m</b><small>Focus today</small></div></div>
+ <div class="card"><div class="sectionhead"><div><h2>Today's tasks</h2><p class="muted">Add, edit, reorder or tick things off.</p></div><button class="primary" id="addTask">＋ Add task</button></div>
+ <div class="filters"><select id="taskFilter"><option value="all">All tasks</option><option value="open">Not done</option><option value="done">Completed</option></select><select id="categoryFilter"><option value="all">All categories</option></select></div>
+ <div id="taskList" class="tasklist"></div><p id="emptyTasks" class="empty hidden">No tasks here yet. Add one above 🌷</p></div>
+ <div class="grid2"><div class="card"><h3>Focus timer</h3><p class="muted">Choose a gentle focus session.</p><div class="timer" id="timer">25:00</div><div class="inline"><select id="timerLength"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="45">45 min</option><option value="60">60 min</option></select><button class="primary" id="timerStart">Start</button><button class="soft" id="timerReset">Reset</button></div></div>
+ <div class="card"><h3>Today's little win</h3><p class="muted">What are you proud of today?</p><textarea id="dailyWin" placeholder="I showed up and..." rows="3"></textarea><button class="soft full" id="saveWin">Save today's win</button></div></div>
+</section>
+<section id="timetable" class="view"><div class="card"><div class="sectionhead"><div><h2>Weekly timetable</h2><p class="muted">Create a routine that fits your real week.</p></div><button class="primary" id="addSlot">＋ Add slot</button></div><div id="schedule" class="schedule"></div></div></section>
+<section id="habits" class="view"><div class="card"><div class="sectionhead"><div><h2>Habit tracker</h2><p class="muted">Consistency over perfection.</p></div><button class="primary" id="addHabit">＋ Add habit</button></div><div id="habitList"></div></div></section>
+<section id="exams" class="view"><div class="card"><div class="sectionhead"><div><h2>Exam countdown</h2><p class="muted">Keep important dates in one place.</p></div><button class="primary" id="addExam">＋ Add exam</button></div><div id="examList" class="examgrid"></div></div></section>
+<section id="progress" class="view"><div class="grid2"><div class="card"><h2>Progress dashboard</h2><p class="muted">A snapshot of your effort.</p><div class="bigmetric" id="weekPercent">0%</div><p>This week's task completion</p><div class="bar"><span id="weekBar"></span></div></div><div class="card"><h2>Focus time</h2><div class="bigmetric" id="weekFocus">0m</div><p class="muted">Recorded this week</p><div class="bigmetric" id="allTasks">0</div><p class="muted">Tasks completed today</p></div></div><div class="card"><h2>Last 7 days</h2><div id="weekChart" class="weekchart"></div></div></section>
+<section id="journal" class="view"><div class="card"><div class="sectionhead"><div><h2>My journal</h2><p class="muted">A private space for thoughts, plans and reflections on this device.</p></div><button class="primary" id="newEntry">＋ New entry</button></div><div id="journalList"></div></div></section>
+<section id="settings" class="view"><div class="card"><h2>Personalize your planner</h2><p class="muted">Manage your categories, reminders and appearance.</p><div class="field"><label for="newCategory">Add a task category</label><div class="inline"><input id="newCategory" placeholder="e.g. Personal"><button class="primary" id="addCategory">Add</button></div></div><div id="categoryList" class="chips"></div><hr><h3>Daily reminder</h3><p class="muted">Notifications work when this site is open and permission is allowed. Browser/device settings may affect delivery.</p><div class="inline"><label class="check"><input type="checkbox" id="reminderOn"> Enable reminder</label><input type="time" id="reminderTime" value="20:30"><button class="soft" id="saveReminder">Save reminder</button></div><p id="reminderStatus" class="muted small"></p><hr><h3>Data & privacy</h3><p class="muted">Your planner is saved in this browser on this device. It does not sync to another device.</p><div class="inline"><button class="soft" id="exportData">Export backup</button><label class="soft filebtn">Import backup<input type="file" id="importData" accept="application/json"></label><button class="danger" id="resetData">Reset all data</button></div></div></section>
+</main>
+<footer>Made for your next small step <span>♡</span></footer>
+<dialog id="editor"><form method="dialog" id="editForm"><div class="sectionhead"><h2 id="dialogTitle">Add item</h2><button class="iconbtn" value="cancel" aria-label="Close">×</button></div><div id="dialogFields"></div><div class="inline end"><button class="soft" value="cancel">Cancel</button><button class="primary" id="dialogSave" value="save">Save</button></div></form></dialog>
+<div id="toast" role="status" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
